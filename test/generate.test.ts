@@ -56,13 +56,15 @@ describe("generate function", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    mockFetch.mockReset();
   });
 
   it("should generate RSS from gov-online.go.jp fixtures", async () => {
     // Read actual fixture files for test data
-    const realFs = await vi.importActual<typeof import("node:fs/promises")>(
-      "node:fs/promises",
-    );
+    const realFs =
+      await vi.importActual<typeof import("node:fs/promises")>(
+        "node:fs/promises",
+      );
     const html0 = await realFs.readFile(
       path.join(fixtureDir, "0.html"),
       "utf-8",
@@ -134,9 +136,10 @@ describe("generate function", () => {
 
     try {
       // Read actual fixture files for test data
-      const realFs = await vi.importActual<typeof import("node:fs/promises")>(
-        "node:fs/promises",
-      );
+      const realFs =
+        await vi.importActual<typeof import("node:fs/promises")>(
+          "node:fs/promises",
+        );
       const html0 = await realFs.readFile(
         path.join(fixtureDir, "0.html"),
         "utf-8",
