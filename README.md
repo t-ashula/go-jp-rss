@@ -12,9 +12,8 @@
 
 - 各府省の新着情報ウェブページから情報を取得
 - HTML を解析して RSS フィードに変換
-- 前回処理した URL 以降の新しい情報のみを取得
 - 最大 40 件の情報を RSS フィードに含める
-- 1 週間以上前の情報は除外
+- 取得したページの最後の記事が 1 週間より古い場合は、次のページの取得を停止
 
 ## セットアップ
 
@@ -40,20 +39,21 @@ npm install
 npm run generate
 ```
 
-実行すると、`feed/www.gov-online.go.jp-info.rss` に RSS ファイルが生成されます。
+通常は、一覧の先頭から前回の先頭記事（`media/*/LAST` に記録した URL）の直前までを新着として扱います。新着があれば `feed/www.gov-online.go.jp-info.rss` を新着記事だけで上書きし、なければ既存の RSS ファイルを維持します。
 
 #### 環境変数
 
-- `IGNORE_LAST=1`: LASTファイルの値を無視して、すべての記事を再処理します
+`IGNORE_LAST=1` を指定すると、`LAST` を読み込まず、一覧の先頭から最大 40 件を RSS に収録します。
 
 ```bash
-# LASTファイルを無視して実行
 IGNORE_LAST=1 npm run generate
 ```
 
 ## GitHub 連携
 
 - GitHub Actions により日本時間 13:30 に毎日自動実行
+- `IGNORE_LAST=1` で毎回最大 40 件を収録
+- RSS の内容が変わったときだけ、RSS ファイルをコミットして push
 - GitHub Pages で RSS フィードを公開 (`https://<username>.github.io/go-jp-rss/www.gov-online.go.jp-info.rss`)
 
 ## 技術スタック
