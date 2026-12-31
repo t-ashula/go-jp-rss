@@ -20,7 +20,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.14",
     "@eslint/js": "^10.0.1",
-    "@types/jsdom": "^27.0.0",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^25.0.9",
     "eslint": "^10.17.0",
     "globals": "^17.6.0",
